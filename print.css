@@ -1,0 +1,4 @@
+@page {size: A4; margin: 19mm 17mm;}
+body {font-family: "Times New Roman", serif; font-size: 11pt; line-height:1.32; max-width: 176mm; margin: auto;}
+h1 {font-size: 21pt; line-height:1.18} h2 {font-size: 15pt} h3 {font-size: 12pt}
+h1,h2,h3 {break-after:avoid-page} p {orphans:3; widows:3} a {overflow-wrap:anywhere;color:#17436f} table{width:100%;border-collapse:collapse;font-size:9pt;} th,td{border-bottom:1px solid #aaa;padding:4px;text-align:left} tr{break-inside:avoid} pre{white-space:pre-wrap;line-height:1.1;font-size:9pt} math{font-size:1.06em}

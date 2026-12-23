@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Discussion preprint</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+  <link rel="stylesheet" href="print.css" />
+</head>
+<body>
+<h1 id="when-can-a-survival-ranking-no-longer-change">When can a
+survival ranking no longer change?</h1>
+<p><strong>A retrospective analysis of the NIA Interventions Testing
+Program and a sharp bound for multi-arm decisions with a shared
+control</strong></p>
+<p>22 December 2026 · AI-assisted research note · No human peer review ·
+Priority unresolved</p>
+<h2 id="abstract">Abstract</h2>
+<p>We distinguish predicting an outcome in another center from
+reproducing a ranking that will be computed in the same centers after
+more follow-up. In 16 historical mouse cohorts, each sex was evaluated
+separately by selecting one candidate using two centers and scoring it
+in the third. Moving a stratified logrank ranking from age 900 to 1095
+days changed 20 of 96 selections. The mean change in held-out days alive
+between ages 730 and 1095, relative to contemporaneous controls, was
+<strong>−0.62 days</strong>. Descriptive year-block bootstrap quantiles
+were −2.56 and +1.20. This result does not establish equivalence.</p>
+<p>Separately, for a ranking by the area between Kaplan–Meier curves
+over that age window, we derive the first age at which the final winner
+is forced for every admissible continuation of the observed records.
+Keeping the shared control internally consistent fixed the winner a
+median <strong>56 age-days</strong> before the horizon, 15 days earlier
+in paired median than a conservative calculation treating control
+futures as independent. No ranking was guaranteed by age 900. These
+guarantees concern the final reported statistic. They do not establish
+efficacy, predict a new center with certainty, measure healthspan, or
+justify stopping collection of safety or survival data.</p>
+<h2 id="data-and-decision">1. Data and decision</h2>
+<p>We used a <a
+href="https://github.com/QuantCell/body-weight-geroprotector-efficacy/tree/97a655660de7aaf6a25e3f5e7e3802d20762fe19">fixed
+release of the QuantCell compilation</a>, which cites the <a
+href="https://phenome.jax.org/centers/ITP">Mouse Phenome Database</a>
+and GeneNetwork. The original experiments belong to the <a
+href="https://www.nia.nih.gov/research/dab/interventions-testing-program-itp/">NIA
+Interventions Testing Program</a>. Cohort-specific articles are indexed
+in the source file named itp_experiment_references.csv. We analyzed the
+compiled records directly. This is one compilation, not two independent
+datasets.</p>
+<p>All 36,973 rows matched across the survival CSV and the workbook in
+the same release, as multisets of cohort, center, sex, code, age and
+event. The workbook contained 36,973 distinct cohort–center–sex–ID
+combinations. There were 35,297 deaths and 1,676 removals. We used no
+body weights to rank candidates. The input menu was fixed using the
+release metadata and checked against actual group exposure by
+center.</p>
+<p>The main analysis followed a local plan saved before computing group
+effects. The public copy expresses the original timestamp in UTC, with
+no other changes. Its SHA-256 is
+7259b8dd4614fdc6e33b7940484a1f56c5f859edbb2a0a422fb95063d826035d. This
+retrospective plan has no external registration. We corrected
+eligibility for four sex-specific entries whose stated centers included
+control-only sites. We did not combine differently timed arms. Ten rows
+differed between the metadata site field and raw treatment presence.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Cohort</th>
+<th>Issue</th>
+<th>Treatment in this analysis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2013</td>
+<td>Two sex-specific rows lacked the weight used in the source
+model</td>
+<td>Excluded by the planned metadata filter, restored in sensitivity
+checks</td>
+</tr>
+<tr>
+<td>2018</td>
+<td>Six rows listed two centers, although the survival data included all
+three</td>
+<td>Excluded by the planned metadata filter, restored in the
+raw-availability analysis</td>
+</tr>
+<tr>
+<td>2020</td>
+<td>Four rows listed all centers, although the two distinct starts were
+observed at different sites</td>
+<td>Excluded from cross-center ranking. The <a
+href="https://doi.org/10.1007/s11357-024-01176-2">original article,
+Table 1</a> explains the difference</td>
+</tr>
+</tbody>
+</table>
+<p>The source site field describes a weight analysis. Presence of a
+control arm can suffice for a site to be listed even if the named
+candidate was absent. The primary inclusion flag also depends on model
+availability. The sensitivity check that drops both derived filters is
+particularly important because the filters could use information from
+the third center.</p>
+<p>The main comparison retained 170 sex-specific candidate groups and
+33,911 distinct animal records including shared controls, with 32,700
+deaths. There were 32 cohort-by-sex choices and three possible held-out
+centers per choice. Centers were TJL, UM and UT. Cohort years covered
+2004–2007, 2009–2017 and 2019–2021. The same candidate code need not
+indicate the same intervention schedule in different years. The exercise
+tests transfer within a cohort. It does not replicate a particular
+schedule in a future cohort.</p>
+<h2 id="primary-comparison">2. Primary comparison</h2>
+<p>For each candidate, age at entry was the first listed starting month
+multiplied by 365.25/12, rounded to the nearest day. Within a cohort,
+sex and center we retained treated and control records followed to at
+least that age. Comparisons are conditional on availability then. This
+conditioning may affect comparability. We also used all records and a
+common age of 42 days as alternatives. The analysis unit for uncertainty
+summaries is the cohort year. We did not have cage identifiers for a
+randomization-based analysis.</p>
+<p>For each training center, at each event age up to the cutoff, let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>,</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">m,n</annotation></semantics></math>
+be treated and control counts at risk and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a,b</annotation></semantics></math>
+the corresponding deaths. Withdrawals tied with deaths remain at risk
+for the calculation. Add</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>=</mo><mfrac><mrow><mi>m</mi><mi>b</mi><mo>−</mo><mi>n</mi><mi>a</mi></mrow><mrow><mi>m</mi><mo>+</mo><mi>n</mi></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mi>V</mi><mo>=</mo><mfrac><mrow><mi>m</mi><mi>n</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>m</mi><mo>+</mo><mi>n</mi><mo>−</mo><mi>a</mi><mo>−</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mi>m</mi><mo>+</mo><mi>n</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo stretchy="false" form="prefix">(</mo><mi>m</mi><mo>+</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">
+ U=\frac{mb-na}{m+n},\qquad
+ V=\frac{mn(a+b)(m+n-a-b)}{(m+n)^2(m+n-1)}
+</annotation></semantics></math></p>
+<p>when
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>+</mo><mi>n</mi><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">m+n&gt;1</annotation></semantics></math>.
+The score is the sum of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>
+across ages and training centers divided by the square root of the sum
+of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>V</mi><annotation encoding="application/x-tex">V</annotation></semantics></math>,
+or zero at zero variance. Higher is better. We use the score for ranking
+only. Ties are resolved by code. In the primary comparison neither
+cutoff had any ties for first place.</p>
+<p>The evaluation outcome in the held-out center is the
+treated-minus-control difference in area under the Kaplan–Meier survival
+curves from age 730 to 1095 days, abbreviated WMST here. Curves start at
+the candidate-specific entry age and retain the survival probability
+accumulated before age 730. Areas are in days alive in that window per
+record at risk at entry. An unrestricted expected lifespan and a causal
+estimate of the rate of aging would require different information. No
+main-analysis curve required extrapolation beyond a last withdrawal with
+positive estimated survival.</p>
+<p>The two training cutoffs are 900 and 1095. The primary contrast is
+the held-out WMST for the late winner minus that for the early winner.
+We first average over sexes and centers within each year, then give
+years equal weights. Six observations in a year share data. The 96 folds
+are not independent experiments. We resampled 16 whole years with
+replacement 20,000 times, seed 20261222. The resulting percentile range
+is descriptive. Cohort menus may depend on earlier findings. For
+instance, an <a
+href="https://doi.org/10.1007/s11357-023-01011-0">interim signal from
+2018 influenced the 2019 program</a> and did not persist in the
+completed analysis.</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 26%" />
+<col style="width: 26%" />
+<col style="width: 26%" />
+</colgroup>
+<thead>
+<tr>
+<th>Training rule</th>
+<th style="text-align: right;">Mean held-out WMST gain, days</th>
+<th style="text-align: right;">Above the uniform menu mean, days</th>
+<th style="text-align: right;">Folds ahead of uniform mean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Uniform choice, analytic expectation</td>
+<td style="text-align: right;">18.13</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>Logrank at 730</td>
+<td style="text-align: right;">39.03</td>
+<td style="text-align: right;">20.89</td>
+<td style="text-align: right;">70/96</td>
+</tr>
+<tr>
+<td>Logrank at 900</td>
+<td style="text-align: right;">49.12</td>
+<td style="text-align: right;">30.99</td>
+<td style="text-align: right;">83/96</td>
+</tr>
+<tr>
+<td>Logrank at 1095</td>
+<td style="text-align: right;">48.50</td>
+<td style="text-align: right;">30.37</td>
+<td style="text-align: right;">77/96</td>
+</tr>
+<tr>
+<td>Difference in survival probability at 900</td>
+<td style="text-align: right;">49.66</td>
+<td style="text-align: right;">31.53</td>
+<td style="text-align: right;">82/96</td>
+</tr>
+<tr>
+<td>Mean WMST through 900</td>
+<td style="text-align: right;">44.73</td>
+<td style="text-align: right;">26.59</td>
+<td style="text-align: right;">79/96</td>
+</tr>
+<tr>
+<td>Mean WMST through 1095</td>
+<td style="text-align: right;">47.83</td>
+<td style="text-align: right;">29.70</td>
+<td style="text-align: right;">79/96</td>
+</tr>
+<tr>
+<td>Smaller of the two center WMST gains through 1095</td>
+<td style="text-align: right;">45.35</td>
+<td style="text-align: right;">27.22</td>
+<td style="text-align: right;">75/96</td>
+</tr>
+<tr>
+<td>Choosing after seeing the evaluation data, unattainable
+benchmark</td>
+<td style="text-align: right;">59.06</td>
+<td style="text-align: right;">40.93</td>
+<td style="text-align: right;">—</td>
+</tr>
+</tbody>
+</table>
+<p>The age-900 and age-1095 logrank winners agreed in 76 folds. Waiting
+improved held-out gain by more than 20 days in three folds and reduced
+it by more than 20 in five. The largest improvement was 24.47 days and
+the largest deterioration was 42.69. Twenty days is a descriptive
+threshold chosen after the primary result. The 730-day rule had a larger
+average deficit against 1095 of 9.48 days, with year-resampling
+quantiles 3.80 and 15.18. No rule was tuned and validated on separate
+programs. The largest mean in this table is not an estimate of the value
+of an optimized policy.</p>
+<h2 id="two-sources-of-uncertainty">3. Two sources of uncertainty</h2>
+<p>Removing each whole year in turn put the primary mean in the range
+−1.02 to −0.16 days. Mean late-minus-early differences were −0.96 days
+in 2004–2014 and −0.06 in 2015–2021, +0.70 for males and −1.93 for
+females, and −0.45, −1.95 and +0.55 for TJL, UM and UT respectively.
+These descriptive splits have little independent replication.</p>
+<table>
+<colgroup>
+<col style="width: 15%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+</colgroup>
+<thead>
+<tr>
+<th>Sensitivity analysis</th>
+<th style="text-align: right;">Folds</th>
+<th style="text-align: right;">Same winner</th>
+<th style="text-align: right;">Late minus early, days</th>
+<th style="text-align: right;">Year-bootstrap quantiles</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Main</td>
+<td style="text-align: right;">96</td>
+<td style="text-align: right;">76</td>
+<td style="text-align: right;">−0.62</td>
+<td style="text-align: right;">[−2.56, 1.20]</td>
+</tr>
+<tr>
+<td>Evaluate through 1000</td>
+<td style="text-align: right;">96</td>
+<td style="text-align: right;">76</td>
+<td style="text-align: right;">−1.23</td>
+<td style="text-align: right;">[−2.96, 0.33]</td>
+</tr>
+<tr>
+<td>All records</td>
+<td style="text-align: right;">96</td>
+<td style="text-align: right;">76</td>
+<td style="text-align: right;">−0.42</td>
+<td style="text-align: right;">[−3.31, 2.26]</td>
+</tr>
+<tr>
+<td>Common entry at 42 days</td>
+<td style="text-align: right;">96</td>
+<td style="text-align: right;">76</td>
+<td style="text-align: right;">−0.42</td>
+<td style="text-align: right;">[−3.31, 2.26]</td>
+</tr>
+<tr>
+<td>Entry by 12 months</td>
+<td style="text-align: right;">90</td>
+<td style="text-align: right;">70</td>
+<td style="text-align: right;">−0.32</td>
+<td style="text-align: right;">[−2.94, 2.17]</td>
+</tr>
+<tr>
+<td>Entry by 9 months</td>
+<td style="text-align: right;">78</td>
+<td style="text-align: right;">59</td>
+<td style="text-align: right;">−0.66</td>
+<td style="text-align: right;">[−3.64, 2.16]</td>
+</tr>
+<tr>
+<td>Restore 2013 weight exclusions</td>
+<td style="text-align: right;">96</td>
+<td style="text-align: right;">76</td>
+<td style="text-align: right;">−0.62</td>
+<td style="text-align: right;">[−2.56, 1.20]</td>
+</tr>
+<tr>
+<td>Raw three-center availability only</td>
+<td style="text-align: right;">102</td>
+<td style="text-align: right;">80</td>
+<td style="text-align: right;">−1.20</td>
+<td style="text-align: right;">[−3.38, 0.81]</td>
+</tr>
+</tbody>
+</table>
+<p>The common day-42, nine-month and metadata checks were added after
+the plan. A separate exploratory analysis required a single winner for
+both sexes and used only common arms, with four strata for training. Now
+the mean difference was <strong>+1.54 days</strong>, with 39/48
+identical choices. One comparison contributed a 91.16-day difference. A
+useful ranking depends on the decision being made. Pooling the sexes
+changes both the score and the eligible menu.</p>
+<p>There is another uncertainty beyond sampling variation. Keeping the
+actual choices and the sets at entry fixed, replace a removed animal’s
+unknown total lifetime in the window by any value between time already
+lived in it and the full 365 days. This changes the target to the actual
+mean in a finite group. Aggregate each animal’s signed coefficient
+across all comparisons first. Shared controls can cancel. Assign the
+lower endpoint to positive coefficients and the upper endpoint to
+negative ones for the minimum, and reverse for the maximum. This gives
+<strong>[−2.90, +1.79] days</strong> for the overall late-minus-early
+contrast. The endpoints are sharp under this completion model. They are
+not bootstrap limits and do not allow the rankings to be recomputed
+after learning previously missing outcomes.</p>
+<h2 id="an-exact-stability-question">4. An exact stability question</h2>
+<p>This exploratory section uses the WMST ranking, not logrank. We
+retain all actual deaths and permanent withdrawals through the close of
+integer day
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>730</mn><mo>≤</mo><mi>t</mi><mo>≤</mo><mi>H</mi><mo>=</mo><mn>1095</mn></mrow><annotation encoding="application/x-tex">730\le t\le H=1095</annotation></semantics></math>.
+All entries have occurred. Each subject still under observation may have
+any subsequent event or removal date from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">t+1</annotation></semantics></math>
+onward, including survival beyond
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>.
+No enrolled subject can be added later. With an empty risk set, carry
+the last Kaplan–Meier value forward. These are assumptions about the set
+of possible completed records.</p>
+<p><strong>Question.</strong> Could any admissible continuation change
+the final leader by mean WMST gain? If a gap of up to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ϵ</mi><annotation encoding="application/x-tex">\epsilon</annotation></semantics></math>
+days is allowed, can we already choose a candidate whose final measured
+disadvantage cannot exceed
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ϵ</mi><annotation encoding="application/x-tex">\epsilon</annotation></semantics></math>?</p>
+<p>The use of extreme future survival curves goes back to <a
+href="https://doi.org/10.1177/1740774515586176">Betensky (2015)</a>. <a
+href="https://doi.org/10.1002/pst.2300">Rufibach et al., Section 6.1</a>
+explicitly discuss opposing extreme curves for an RMST difference. We
+focus on the dependence created by a shared control when normalizations
+differ and on the earliest certified choice among multiple alternatives.
+We have not established priority for this formulation.</p>
+<h3 id="a-sharp-pairwise-bound">A sharp pairwise bound</h3>
+<p>In one stratum let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>D</mi><mi>i</mi></msub><annotation encoding="application/x-tex">D_i</annotation></semantics></math>
+be the area difference accrued from day 730 to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>
+for candidate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>.
+Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>u</mi><mi>i</mi></msub><annotation encoding="application/x-tex">u_i</annotation></semantics></math>
+be its treatment survival at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>v</mi><mi>i</mi></msub><annotation encoding="application/x-tex">v_i</annotation></semantics></math>
+the corresponding control survival. The controls for different
+candidates are drawn from the same records, conditioning on survival and
+observation at their different entry ages. By
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>
+their remaining risk set and all subsequent Kaplan–Meier multipliers are
+common. The control levels
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>v</mi><mi>i</mi></msub><annotation encoding="application/x-tex">v_i</annotation></semantics></math>
+need not agree.</p>
+<p>Write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mi>H</mi><mo>−</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">r=H-t</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>l</mi><mo>=</mo><mrow><mi mathvariant="normal">min</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mi>r</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">l=\min(1,r)</annotation></semantics></math>.
+A nonempty risk set has a remaining normalized area between
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>l</mi><annotation encoding="application/x-tex">l</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>.
+The endpoints are attained by events for all remaining subjects on the
+next day or by no events through
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>.
+For an empty risk set use
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>
+for both endpoints. Denote the lower endpoint for treatment
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>
+by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>l</mi><mi>i</mi></msub><annotation encoding="application/x-tex">l_i</annotation></semantics></math>
+and that for the common control by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>l</mi><mi>c</mi></msub><annotation encoding="application/x-tex">l_c</annotation></semantics></math>.</p>
+<p>With distinct treatment groups and no further restrictions on
+continuations, the <strong>maximum final advantage of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>
+over
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math></strong>,
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>≠</mo><mi>i</mi></mrow><annotation encoding="application/x-tex">j\ne i</annotation></semantics></math>,
+is exactly</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>B</mi><mrow><mi>j</mi><mi>i</mi></mrow></msub><mo>=</mo><msub><mi>D</mi><mi>j</mi></msub><mo>−</mo><msub><mi>D</mi><mi>i</mi></msub><mo>+</mo><mi>r</mi><msub><mi>u</mi><mi>j</mi></msub><mo>−</mo><msub><mi>l</mi><mi>i</mi></msub><msub><mi>u</mi><mi>i</mi></msub><mo>+</mo><mrow><mi mathvariant="normal">max</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">{</mo><msub><mi>l</mi><mi>c</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>v</mi><mi>i</mi></msub><mo>−</mo><msub><mi>v</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>r</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>v</mi><mi>i</mi></msub><mo>−</mo><msub><mi>v</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+ B_{ji}=D_j-D_i+r u_j-l_i u_i
+       +\max\{l_c(v_i-v_j),r(v_i-v_j)\}.
+</annotation></semantics></math></p>
+<p>Indeed the two treatment arms can take opposite extremes
+independently. The control term is a single unknown future integral
+times
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>i</mi></msub><mo>−</mo><msub><mi>v</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">v_i-v_j</annotation></semantics></math>.
+Choose its maximizing endpoint once for the shared control. This
+simultaneously attains all terms for this pair. If normalization is
+identical, the entire control term vanishes. Taking two independent
+worst cases for that control can overstate the threat to the leader.</p>
+<p>Average this bound over disjoint training strata with the same
+weights as the ranking. The average is sharp since each stratum can
+separately realize its own extreme. The worst regret of choosing
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>
+is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">max</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><msub><mrow><mi mathvariant="normal">max</mi><mo>&#8289;</mo></mrow><mrow><mi>j</mi><mo>≠</mo><mi>i</mi></mrow></msub><msub><mover><mi>B</mi><mo accent="true">‾</mo></mover><mrow><mi>j</mi><mi>i</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\max(0,\max_{j\ne i}\bar B_{ji})</annotation></semantics></math>.
+A rival attaining the largest bound suffices, so different rivals do not
+have to realize their extremes together. A budget
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϵ</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\epsilon&gt;0</annotation></semantics></math>
+is feasible exactly when the smallest of these regrets is at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ϵ</mi><annotation encoding="application/x-tex">\epsilon</annotation></semantics></math>.
+With zero tolerance and alphabetical tie breaking, require every rival’s
+advantage to be nonpositive and strictly negative for any rival earlier
+in the tie order.</p>
+<p>The set of continuations shrinks with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>,
+so readiness is monotone and the first qualifying day can be found by
+bisection. A direct implementation compares all pairs. When the order of
+entry ages is consistent across strata, the order of the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>v</mi><mi>i</mi></msub><annotation encoding="application/x-tex">v_i</annotation></semantics></math>
+is consistent too. Therefore only two global control scenarios are
+needed, taking the lower endpoint in every stratum or the upper endpoint
+in every stratum. In each scenario, keep the two largest upper scores
+with their codes. For each candidate compare its lower score with the
+largest rival upper score, excluding itself. This takes linear time in
+the number of candidates per stratum after computing the curve
+summaries. Our independent implementation scans all days using this
+reduction and exact integers.</p>
+<h3 id="retrospective-lead-time">Retrospective lead time</h3>
+<table>
+<colgroup>
+<col style="width: 15%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+</colgroup>
+<thead>
+<tr>
+<th>Allowed loss in the final training score</th>
+<th style="text-align: right;">Median days ahead of 1095</th>
+<th style="text-align: right;">Mean days ahead</th>
+<th style="text-align: right;">Ready by age 1000</th>
+<th style="text-align: right;">Different final choice</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td style="text-align: right;">56</td>
+<td style="text-align: right;">61.42</td>
+<td style="text-align: right;">18/96</td>
+<td style="text-align: right;">0/96</td>
+</tr>
+<tr>
+<td>5</td>
+<td style="text-align: right;">69.5</td>
+<td style="text-align: right;">75.00</td>
+<td style="text-align: right;">27/96</td>
+<td style="text-align: right;">2/96</td>
+</tr>
+<tr>
+<td>10</td>
+<td style="text-align: right;">83</td>
+<td style="text-align: right;">86.27</td>
+<td style="text-align: right;">35/96</td>
+<td style="text-align: right;">4/96</td>
+</tr>
+<tr>
+<td>20</td>
+<td style="text-align: right;">102</td>
+<td style="text-align: right;">104.89</td>
+<td style="text-align: right;">61/96</td>
+<td style="text-align: right;">7/96</td>
+</tr>
+</tbody>
+</table>
+<p>The exact-choice lead ranged from 2 to 163 days. Compared with
+separate worst cases for the same control, coupling its future advanced
+the certificate in 95/96 comparisons, with paired median 15 days and
+maximum 38. None was ready at age 900 even at a 20-day tolerance. In a
+separate analysis with all three centers used to rank and no held-out
+evaluation, the zero-tolerance median lead was 58.5 days for separate
+sexes and 72 days for a common choice.</p>
+<p>This is lead time in <strong>age</strong>, conditional on a fixed
+menu and a specified reported statistic. Different birth dates, delayed
+entry of records, discrepancies in the definition of a withdrawal, and
+future audit corrections can all affect calendar-time use. Earlier
+knowledge of the eventual rank might support scheduling a review.
+Stopping observation would remove information needed to evaluate other
+outcomes and would change the completed data.</p>
+<h2 id="what-can-be-checked-next">5. What can be checked next</h2>
+<p>The cross-center estimates compare fixed historical decisions. The
+mathematical guarantee concerns a different task, same-data stability. A
+prospective test would freeze the candidate menu without using any
+future eligibility field, archive blinded choices and readiness dates,
+continue outcome collection, and evaluate predeclared timing and error
+criteria on new cohorts. The most important missing evidence is how
+age-based lead time translates to actual calendar time and to better
+choices in an independent program.</p>
+<p>This archive contains survival and withdrawal times. It cannot
+measure time free of disability, tell whether biological aging slowed,
+or determine human benefit. The provisional contribution is a testable
+way to separate early prediction, statistical uncertainty and
+deterministic stability.</p>
+<h2 id="reproduction">6. Reproduction</h2>
+<p>The source repository contains <a
+href="https://github.com/QuantCell/body-weight-geroprotector-efficacy/tree/97a655660de7aaf6a25e3f5e7e3802d20762fe19/data/inputs">input
+data and citations</a>, the <a
+href="https://github.com/QuantCell/body-weight-geroprotector-efficacy/blob/97a655660de7aaf6a25e3f5e7e3802d20762fe19/data/outputs/experiment_table.csv">experiment
+table</a> and <a
+href="https://github.com/QuantCell/body-weight-geroprotector-efficacy/blob/97a655660de7aaf6a25e3f5e7e3802d20762fe19/DATA_LICENSE.md">data
+terms</a>. No animal-level data are redistributed. The accompanying
+downloader copies four pinned public files after checking their SHA-256
+digests. The analyses do not execute external code.</p>
+<p>Use Python 3.10+ in the directory containing this note. The primary
+comparison, timing certificates and unit tests require only the standard
+library. The workbook audit uses openpyxl. The separate replication uses
+NumPy for resampling.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-B</span> fetch_inputs.py itp</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-B</span> test_screen.py</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-B</span> test_lock.py</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-B</span> screen.py itp</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-B</span> extra.py itp</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-B</span> lock.py itp</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-B</span> reproduce.py</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-B</span> audit_inputs.py itp</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-B</span> lock_audit.py itp</span></code></pre></div>
+<p>The primary code and an independent rational implementation agreed on
+all 96 pairs of selections, with maximum absolute discrepancy in
+contrasts below
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.5</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>13</mn></mrow></msup></mrow><annotation encoding="application/x-tex">1.5\times10^{-13}</annotation></semantics></math>
+days. Independent bootstrap draws give slightly different quantiles. The
+timing certificates were checked against a separate daily scan over 366
+dates for 192 menus, covering all 768 menu-by-tolerance results.
+Independent implementations and reviews were produced by AI agents.
+There has been no external peer review.</p>
+<p><strong>Public research record.</strong> Research initiated and
+coordinated by Vladislav Kashcheev; derivations, code, analyses and
+independent automated checks were produced by AI agents (Anthropic
+Claude and OpenAI Codex/Astra). No human peer review or independent
+human verification is claimed. This is a provisional discussion
+preprint, not a peer-reviewed publication or established priority.</p>
+<p><a
+href="https://gist.github.com/vkascheev/95e4dd15661d46834e437a5a3bc5374b">Original
+public note and source</a>.</p>
+</body>
+</html>

@@ -1,0 +1,567 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+  11pt,
+  a4paper,
+]{article}
+\usepackage{xcolor}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{When can a survival ranking no longer
+change?}\label{when-can-a-survival-ranking-no-longer-change}
+
+\textbf{A retrospective analysis of the NIA Interventions Testing
+Program and a sharp bound for multi-arm decisions with a shared control}
+
+22 December 2026 · AI-assisted research note · No human peer review ·
+Priority unresolved
+
+\subsection{Abstract}\label{abstract}
+
+We distinguish predicting an outcome in another center from reproducing
+a ranking that will be computed in the same centers after more
+follow-up. In 16 historical mouse cohorts, each sex was evaluated
+separately by selecting one candidate using two centers and scoring it
+in the third. Moving a stratified logrank ranking from age 900 to 1095
+days changed 20 of 96 selections. The mean change in held-out days alive
+between ages 730 and 1095, relative to contemporaneous controls, was
+\textbf{−0.62 days}. Descriptive year-block bootstrap quantiles were
+−2.56 and +1.20. This result does not establish equivalence.
+
+Separately, for a ranking by the area between Kaplan--Meier curves over
+that age window, we derive the first age at which the final winner is
+forced for every admissible continuation of the observed records.
+Keeping the shared control internally consistent fixed the winner a
+median \textbf{56 age-days} before the horizon, 15 days earlier in
+paired median than a conservative calculation treating control futures
+as independent. No ranking was guaranteed by age 900. These guarantees
+concern the final reported statistic. They do not establish efficacy,
+predict a new center with certainty, measure healthspan, or justify
+stopping collection of safety or survival data.
+
+\subsection{1. Data and decision}\label{data-and-decision}
+
+We used a
+\href{https://github.com/QuantCell/body-weight-geroprotector-efficacy/tree/97a655660de7aaf6a25e3f5e7e3802d20762fe19}{fixed
+release of the QuantCell compilation}, which cites the
+\href{https://phenome.jax.org/centers/ITP}{Mouse Phenome Database} and
+GeneNetwork. The original experiments belong to the
+\href{https://www.nia.nih.gov/research/dab/interventions-testing-program-itp/}{NIA
+Interventions Testing Program}. Cohort-specific articles are indexed in
+the source file named itp\_experiment\_references.csv. We analyzed the
+compiled records directly. This is one compilation, not two independent
+datasets.
+
+All 36,973 rows matched across the survival CSV and the workbook in the
+same release, as multisets of cohort, center, sex, code, age and event.
+The workbook contained 36,973 distinct cohort--center--sex--ID
+combinations. There were 35,297 deaths and 1,676 removals. We used no
+body weights to rank candidates. The input menu was fixed using the
+release metadata and checked against actual group exposure by center.
+
+The main analysis followed a local plan saved before computing group
+effects. The public copy expresses the original timestamp in UTC, with
+no other changes. Its SHA-256 is
+7259b8dd4614fdc6e33b7940484a1f56c5f859edbb2a0a422fb95063d826035d. This
+retrospective plan has no external registration. We corrected
+eligibility for four sex-specific entries whose stated centers included
+control-only sites. We did not combine differently timed arms. Ten rows
+differed between the metadata site field and raw treatment presence.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Cohort
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Issue
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Treatment in this analysis
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+2013 & Two sex-specific rows lacked the weight used in the source model
+& Excluded by the planned metadata filter, restored in sensitivity
+checks \\
+2018 & Six rows listed two centers, although the survival data included
+all three & Excluded by the planned metadata filter, restored in the
+raw-availability analysis \\
+2020 & Four rows listed all centers, although the two distinct starts
+were observed at different sites & Excluded from cross-center ranking.
+The \href{https://doi.org/10.1007/s11357-024-01176-2}{original article,
+Table 1} explains the difference \\
+\end{longtable}
+}
+
+The source site field describes a weight analysis. Presence of a control
+arm can suffice for a site to be listed even if the named candidate was
+absent. The primary inclusion flag also depends on model availability.
+The sensitivity check that drops both derived filters is particularly
+important because the filters could use information from the third
+center.
+
+The main comparison retained 170 sex-specific candidate groups and
+33,911 distinct animal records including shared controls, with 32,700
+deaths. There were 32 cohort-by-sex choices and three possible held-out
+centers per choice. Centers were TJL, UM and UT. Cohort years covered
+2004--2007, 2009--2017 and 2019--2021. The same candidate code need not
+indicate the same intervention schedule in different years. The exercise
+tests transfer within a cohort. It does not replicate a particular
+schedule in a future cohort.
+
+\subsection{2. Primary comparison}\label{primary-comparison}
+
+For each candidate, age at entry was the first listed starting month
+multiplied by 365.25/12, rounded to the nearest day. Within a cohort,
+sex and center we retained treated and control records followed to at
+least that age. Comparisons are conditional on availability then. This
+conditioning may affect comparability. We also used all records and a
+common age of 42 days as alternatives. The analysis unit for uncertainty
+summaries is the cohort year. We did not have cage identifiers for a
+randomization-based analysis.
+
+For each training center, at each event age up to the cutoff, let
+\(m,n\) be treated and control counts at risk and \(a,b\) the
+corresponding deaths. Withdrawals tied with deaths remain at risk for
+the calculation. Add
+
+\[
+ U=\frac{mb-na}{m+n},\qquad
+ V=\frac{mn(a+b)(m+n-a-b)}{(m+n)^2(m+n-1)}
+\]
+
+when \(m+n>1\). The score is the sum of \(U\) across ages and training
+centers divided by the square root of the sum of \(V\), or zero at zero
+variance. Higher is better. We use the score for ranking only. Ties are
+resolved by code. In the primary comparison neither cutoff had any ties
+for first place.
+
+The evaluation outcome in the held-out center is the
+treated-minus-control difference in area under the Kaplan--Meier
+survival curves from age 730 to 1095 days, abbreviated WMST here. Curves
+start at the candidate-specific entry age and retain the survival
+probability accumulated before age 730. Areas are in days alive in that
+window per record at risk at entry. An unrestricted expected lifespan
+and a causal estimate of the rate of aging would require different
+information. No main-analysis curve required extrapolation beyond a last
+withdrawal with positive estimated survival.
+
+The two training cutoffs are 900 and 1095. The primary contrast is the
+held-out WMST for the late winner minus that for the early winner. We
+first average over sexes and centers within each year, then give years
+equal weights. Six observations in a year share data. The 96 folds are
+not independent experiments. We resampled 16 whole years with
+replacement 20,000 times, seed 20261222. The resulting percentile range
+is descriptive. Cohort menus may depend on earlier findings. For
+instance, an \href{https://doi.org/10.1007/s11357-023-01011-0}{interim
+signal from 2018 influenced the 2019 program} and did not persist in the
+completed analysis.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2000}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2667}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2667}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2667}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Training rule
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Mean held-out WMST gain, days
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Above the uniform menu mean, days
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Folds ahead of uniform mean
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Uniform choice, analytic expectation & 18.13 & 0.00 & --- \\
+Logrank at 730 & 39.03 & 20.89 & 70/96 \\
+Logrank at 900 & 49.12 & 30.99 & 83/96 \\
+Logrank at 1095 & 48.50 & 30.37 & 77/96 \\
+Difference in survival probability at 900 & 49.66 & 31.53 & 82/96 \\
+Mean WMST through 900 & 44.73 & 26.59 & 79/96 \\
+Mean WMST through 1095 & 47.83 & 29.70 & 79/96 \\
+Smaller of the two center WMST gains through 1095 & 45.35 & 27.22 &
+75/96 \\
+Choosing after seeing the evaluation data, unattainable benchmark &
+59.06 & 40.93 & --- \\
+\end{longtable}
+}
+
+The age-900 and age-1095 logrank winners agreed in 76 folds. Waiting
+improved held-out gain by more than 20 days in three folds and reduced
+it by more than 20 in five. The largest improvement was 24.47 days and
+the largest deterioration was 42.69. Twenty days is a descriptive
+threshold chosen after the primary result. The 730-day rule had a larger
+average deficit against 1095 of 9.48 days, with year-resampling
+quantiles 3.80 and 15.18. No rule was tuned and validated on separate
+programs. The largest mean in this table is not an estimate of the value
+of an optimized policy.
+
+\subsection{3. Two sources of
+uncertainty}\label{two-sources-of-uncertainty}
+
+Removing each whole year in turn put the primary mean in the range −1.02
+to −0.16 days. Mean late-minus-early differences were −0.96 days in
+2004--2014 and −0.06 in 2015--2021, +0.70 for males and −1.93 for
+females, and −0.45, −1.95 and +0.55 for TJL, UM and UT respectively.
+These descriptive splits have little independent replication.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1579}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2105}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2105}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2105}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2105}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Sensitivity analysis
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Folds
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Same winner
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Late minus early, days
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Year-bootstrap quantiles
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Main & 96 & 76 & −0.62 & {[}−2.56, 1.20{]} \\
+Evaluate through 1000 & 96 & 76 & −1.23 & {[}−2.96, 0.33{]} \\
+All records & 96 & 76 & −0.42 & {[}−3.31, 2.26{]} \\
+Common entry at 42 days & 96 & 76 & −0.42 & {[}−3.31, 2.26{]} \\
+Entry by 12 months & 90 & 70 & −0.32 & {[}−2.94, 2.17{]} \\
+Entry by 9 months & 78 & 59 & −0.66 & {[}−3.64, 2.16{]} \\
+Restore 2013 weight exclusions & 96 & 76 & −0.62 & {[}−2.56, 1.20{]} \\
+Raw three-center availability only & 102 & 80 & −1.20 & {[}−3.38,
+0.81{]} \\
+\end{longtable}
+}
+
+The common day-42, nine-month and metadata checks were added after the
+plan. A separate exploratory analysis required a single winner for both
+sexes and used only common arms, with four strata for training. Now the
+mean difference was \textbf{+1.54 days}, with 39/48 identical choices.
+One comparison contributed a 91.16-day difference. A useful ranking
+depends on the decision being made. Pooling the sexes changes both the
+score and the eligible menu.
+
+There is another uncertainty beyond sampling variation. Keeping the
+actual choices and the sets at entry fixed, replace a removed animal's
+unknown total lifetime in the window by any value between time already
+lived in it and the full 365 days. This changes the target to the actual
+mean in a finite group. Aggregate each animal's signed coefficient
+across all comparisons first. Shared controls can cancel. Assign the
+lower endpoint to positive coefficients and the upper endpoint to
+negative ones for the minimum, and reverse for the maximum. This gives
+\textbf{{[}−2.90, +1.79{]} days} for the overall late-minus-early
+contrast. The endpoints are sharp under this completion model. They are
+not bootstrap limits and do not allow the rankings to be recomputed
+after learning previously missing outcomes.
+
+\subsection{4. An exact stability
+question}\label{an-exact-stability-question}
+
+This exploratory section uses the WMST ranking, not logrank. We retain
+all actual deaths and permanent withdrawals through the close of integer
+day \(t\), \(730\le t\le H=1095\). All entries have occurred. Each
+subject still under observation may have any subsequent event or removal
+date from \(t+1\) onward, including survival beyond \(H\). No enrolled
+subject can be added later. With an empty risk set, carry the last
+Kaplan--Meier value forward. These are assumptions about the set of
+possible completed records.
+
+\textbf{Question.} Could any admissible continuation change the final
+leader by mean WMST gain? If a gap of up to \(\epsilon\) days is
+allowed, can we already choose a candidate whose final measured
+disadvantage cannot exceed \(\epsilon\)?
+
+The use of extreme future survival curves goes back to
+\href{https://doi.org/10.1177/1740774515586176}{Betensky (2015)}.
+\href{https://doi.org/10.1002/pst.2300}{Rufibach et al., Section 6.1}
+explicitly discuss opposing extreme curves for an RMST difference. We
+focus on the dependence created by a shared control when normalizations
+differ and on the earliest certified choice among multiple alternatives.
+We have not established priority for this formulation.
+
+\subsubsection{A sharp pairwise bound}\label{a-sharp-pairwise-bound}
+
+In one stratum let \(D_i\) be the area difference accrued from day 730
+to \(t\) for candidate \(i\). Let \(u_i\) be its treatment survival at
+\(t\) and \(v_i\) the corresponding control survival. The controls for
+different candidates are drawn from the same records, conditioning on
+survival and observation at their different entry ages. By \(t\) their
+remaining risk set and all subsequent Kaplan--Meier multipliers are
+common. The control levels \(v_i\) need not agree.
+
+Write \(r=H-t\), \(l=\min(1,r)\). A nonempty risk set has a remaining
+normalized area between \(l\) and \(r\). The endpoints are attained by
+events for all remaining subjects on the next day or by no events
+through \(H\). For an empty risk set use \(r\) for both endpoints.
+Denote the lower endpoint for treatment \(i\) by \(l_i\) and that for
+the common control by \(l_c\).
+
+With distinct treatment groups and no further restrictions on
+continuations, the \textbf{maximum final advantage of \(j\) over \(i\)},
+for \(j\ne i\), is exactly
+
+\[
+ B_{ji}=D_j-D_i+r u_j-l_i u_i
+       +\max\{l_c(v_i-v_j),r(v_i-v_j)\}.
+\]
+
+Indeed the two treatment arms can take opposite extremes independently.
+The control term is a single unknown future integral times \(v_i-v_j\).
+Choose its maximizing endpoint once for the shared control. This
+simultaneously attains all terms for this pair. If normalization is
+identical, the entire control term vanishes. Taking two independent
+worst cases for that control can overstate the threat to the leader.
+
+Average this bound over disjoint training strata with the same weights
+as the ranking. The average is sharp since each stratum can separately
+realize its own extreme. The worst regret of choosing \(i\) is
+\(\max(0,\max_{j\ne i}\bar B_{ji})\). A rival attaining the largest
+bound suffices, so different rivals do not have to realize their
+extremes together. A budget \(\epsilon>0\) is feasible exactly when the
+smallest of these regrets is at most \(\epsilon\). With zero tolerance
+and alphabetical tie breaking, require every rival's advantage to be
+nonpositive and strictly negative for any rival earlier in the tie
+order.
+
+The set of continuations shrinks with \(t\), so readiness is monotone
+and the first qualifying day can be found by bisection. A direct
+implementation compares all pairs. When the order of entry ages is
+consistent across strata, the order of the \(v_i\) is consistent too.
+Therefore only two global control scenarios are needed, taking the lower
+endpoint in every stratum or the upper endpoint in every stratum. In
+each scenario, keep the two largest upper scores with their codes. For
+each candidate compare its lower score with the largest rival upper
+score, excluding itself. This takes linear time in the number of
+candidates per stratum after computing the curve summaries. Our
+independent implementation scans all days using this reduction and exact
+integers.
+
+\subsubsection{Retrospective lead time}\label{retrospective-lead-time}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1579}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2105}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2105}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2105}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2105}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Allowed loss in the final training score
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Median days ahead of 1095
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Mean days ahead
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Ready by age 1000
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Different final choice
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+0 & 56 & 61.42 & 18/96 & 0/96 \\
+5 & 69.5 & 75.00 & 27/96 & 2/96 \\
+10 & 83 & 86.27 & 35/96 & 4/96 \\
+20 & 102 & 104.89 & 61/96 & 7/96 \\
+\end{longtable}
+}
+
+The exact-choice lead ranged from 2 to 163 days. Compared with separate
+worst cases for the same control, coupling its future advanced the
+certificate in 95/96 comparisons, with paired median 15 days and maximum
+38. None was ready at age 900 even at a 20-day tolerance. In a separate
+analysis with all three centers used to rank and no held-out evaluation,
+the zero-tolerance median lead was 58.5 days for separate sexes and 72
+days for a common choice.
+
+This is lead time in \textbf{age}, conditional on a fixed menu and a
+specified reported statistic. Different birth dates, delayed entry of
+records, discrepancies in the definition of a withdrawal, and future
+audit corrections can all affect calendar-time use. Earlier knowledge of
+the eventual rank might support scheduling a review. Stopping
+observation would remove information needed to evaluate other outcomes
+and would change the completed data.
+
+\subsection{5. What can be checked next}\label{what-can-be-checked-next}
+
+The cross-center estimates compare fixed historical decisions. The
+mathematical guarantee concerns a different task, same-data stability. A
+prospective test would freeze the candidate menu without using any
+future eligibility field, archive blinded choices and readiness dates,
+continue outcome collection, and evaluate predeclared timing and error
+criteria on new cohorts. The most important missing evidence is how
+age-based lead time translates to actual calendar time and to better
+choices in an independent program.
+
+This archive contains survival and withdrawal times. It cannot measure
+time free of disability, tell whether biological aging slowed, or
+determine human benefit. The provisional contribution is a testable way
+to separate early prediction, statistical uncertainty and deterministic
+stability.
+
+\subsection{6. Reproduction}\label{reproduction}
+
+The source repository contains
+\href{https://github.com/QuantCell/body-weight-geroprotector-efficacy/tree/97a655660de7aaf6a25e3f5e7e3802d20762fe19/data/inputs}{input
+data and citations}, the
+\href{https://github.com/QuantCell/body-weight-geroprotector-efficacy/blob/97a655660de7aaf6a25e3f5e7e3802d20762fe19/data/outputs/experiment_table.csv}{experiment
+table} and
+\href{https://github.com/QuantCell/body-weight-geroprotector-efficacy/blob/97a655660de7aaf6a25e3f5e7e3802d20762fe19/DATA_LICENSE.md}{data
+terms}. No animal-level data are redistributed. The accompanying
+downloader copies four pinned public files after checking their SHA-256
+digests. The analyses do not execute external code.
+
+Use Python 3.10+ in the directory containing this note. The primary
+comparison, timing certificates and unit tests require only the standard
+library. The workbook audit uses openpyxl. The separate replication uses
+NumPy for resampling.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{python} \AttributeTok{{-}B}\NormalTok{ fetch\_inputs.py itp}
+\ExtensionTok{python} \AttributeTok{{-}B}\NormalTok{ test\_screen.py}
+\ExtensionTok{python} \AttributeTok{{-}B}\NormalTok{ test\_lock.py}
+\ExtensionTok{python} \AttributeTok{{-}B}\NormalTok{ screen.py itp}
+\ExtensionTok{python} \AttributeTok{{-}B}\NormalTok{ extra.py itp}
+\ExtensionTok{python} \AttributeTok{{-}B}\NormalTok{ lock.py itp}
+\ExtensionTok{python} \AttributeTok{{-}B}\NormalTok{ reproduce.py}
+\ExtensionTok{python} \AttributeTok{{-}B}\NormalTok{ audit\_inputs.py itp}
+\ExtensionTok{python} \AttributeTok{{-}B}\NormalTok{ lock\_audit.py itp}
+\end{Highlighting}
+\end{Shaded}
+
+The primary code and an independent rational implementation agreed on
+all 96 pairs of selections, with maximum absolute discrepancy in
+contrasts below \(1.5\times10^{-13}\) days. Independent bootstrap draws
+give slightly different quantiles. The timing certificates were checked
+against a separate daily scan over 366 dates for 192 menus, covering all
+768 menu-by-tolerance results. Independent implementations and reviews
+were produced by AI agents. There has been no external peer review.
+
+\textbf{Public research record.} Research initiated and coordinated by
+Vladislav Kashcheev; derivations, code, analyses and independent
+automated checks were produced by AI agents (Anthropic Claude and OpenAI
+Codex/Astra). No human peer review or independent human verification is
+claimed. This is a provisional discussion preprint, not a peer-reviewed
+publication or established priority.
+
+\href{https://gist.github.com/vkascheev/95e4dd15661d46834e437a5a3bc5374b}{Original
+public note and source}.
+
+\end{document}
